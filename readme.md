@@ -17,24 +17,26 @@ source .venv/bin/activate
 
 ### Method 2: Convert to UV Env
 
+##### create uv env
+
 ```bash
-# create uv env
 mkdir -p ~/playground/isaac_gym_env
 cd ~/playground/isaac_gym_env
 
-uv python install 3.8
-uv venv --python 3.8
+uv venv --python 3.8 --seed
 source .venv/bin/activate
 
-uv pip install -e ../isaacgym/python
+# install dependencies
+uv pip install tensorboard numpy==1.23.5
+uv pip install -e ./isaacgym/python
+```
 
-uv pip install "numpy==1.23.5"
+#### add uv env (optional)
 
-# add uv env
+```
 uv pip freeze --python .venv/bin/python > requirements.txt
-uv init --bare --python 3.8
-
-uv add -r requirements.txt
+uv init --bare --python ">=3.8,<3.9"
+uv add -r requirements.txt --no-workspace
 ```
 
 # Run
